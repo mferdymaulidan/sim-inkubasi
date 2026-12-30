@@ -24,14 +24,15 @@
                             </thead>
                             <tbody>
                                 @foreach ($riwayat as $mut)
-                                <tr>
-                                    <td class="border px-4 py-2"><img src="{{ asset('storage/' . $mut->laptop->gambar) }}" alt="Laptop" class="max-w-24 h-auto"></td>
-                                    <td class="border px-4 py-2 text-center">{{ $mut->laptop->brand }} {{ $mut->laptop->model }}</td>
-                                    <td class="border px-4 py-2 text-center">{{ $mut->laptop->siswa->nama }}</td>
-                                    <td class="border px-4 py-2 text-center">{{ ucfirst($mut->status) }}</td>
-                                    <td class="border px-4 py-2 text-center">{{ $mut->created_at }}</td>
-                                    <td class="border px-4 py-2 text-center">{{ $mut->updated_at }}</td>
-                                </tr>
+                                    @continue(!$mut->laptop)
+                                    <tr>
+                                        <td class="border px-4 py-2"><img src="{{ asset('storage/' . $mut->laptop->gambar) }}" alt="Laptop" class="max-w-24 h-auto"></td>
+                                        <td class="border px-4 py-2 text-center">{{ $mut->laptop->brand }} {{ $mut->laptop->model }}</td>
+                                        <td class="border px-4 py-2 text-center">{{ $mut->laptop->siswa->nama }}</td>
+                                        <td class="border px-4 py-2 text-center">{{ ucfirst($mut->status) }}</td>
+                                        <td class="border px-4 py-2 text-center">{{ $mut->created_at }}</td>
+                                        <td class="border px-4 py-2 text-center">{{ $mut->updated_at }}</td>
+                                    </tr>
                                 @endforeach
                             </tbody>
                         </table>
